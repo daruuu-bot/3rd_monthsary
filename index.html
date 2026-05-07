@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 3rd Monthsary 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #ffd6e0, #ffeaf4);
+    color: #333;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff6f91;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background: #ff6f91;
+    padding: 15px;
+    color: white;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.page {
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    color: #ff4d6d;
+}
+
+/* POLAROID SCRAPBOOK */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 25px;
+    width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    transform: rotate(var(--r));
+    transition: 0.3s ease;
+    cursor: pointer;
+    animation: float 4s ease-in-out infinite;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0px) rotate(var(--r)); }
+    50% { transform: translateY(-8px) rotate(var(--r)); }
+}
+
+/* FULLSCREEN VIEW */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+/* ENVELOPE ANIMATION */
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+.envelope {
+    width: 250px;
+    height: 160px;
+    background: #ff6f91;
+    position: relative;
+    border-radius: 10px;
+    transition: 0.5s ease;
+}
+
+.envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ff4d6d;
+    transform-origin: top;
+    transition: 0.5s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.tap-text {
+    color: white;
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+}
+
+.letter-content {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* FIXED ENVELOPE LAYOUT (NO OVERLAP) */
+.envelope-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.envelope-container {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+}
+
+.envelope {
+    width: 250px;
+    height: 160px;
+    background: #ff6f91;
+    position: relative;
+    border-radius: 10px;
+    transition: 0.5s ease;
+}
+
+.envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ff4d6d;
+    transform-origin: top;
+    transition: 0.5s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.tap-text {
+    margin-top:10px;
+    color: white;
+    font-size: 14px;
+    text-align:center;
+}
+
+.letter-content {
+    display: none;
+    animation: fadeIn 1s ease forwards;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ENVELOPE OPEN UPWARD ANIMATION */
+.envelope {
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.envelope.open {
+    transform: translateY(-40px);
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* existing styles continue */
+/* ENVELOPE UPGRADED ANIMATION */
+.envelope {
+    width: 250px;
+    height: 160px;
+    background: #ff6f91;
+    position: relative;
+    border-radius: 10px;
+    transition: transform 0.6s ease;
+    overflow: visible;
+}
+
+.envelope.open {
+    transform: translateY(-30px);
+}
+
+.envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ff4d6d;
+    transform-origin: top;
+    transition: 0.6s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* PAPER ANIMATION */
+.paper {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: 80%;
+    height: 120px;
+    background: #fff;
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.6s ease;
+}
+
+.paper.rise {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-140px);
+}
+
+.paper.drop {
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+}
+
+.letter-content {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="center">
+    <h2>Enter Password 💌</h2>
+    <input type="password" id="password">
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<div id="main" class="hidden">
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('gallery')">Gallery</a>
+    <a onclick="showPage('message')">Message</a>
+    <a onclick="showPage('reason')">Reason</a>
+</nav>
+
+<div id="home" class="page">
+    <h1>Welcome, My Love 💖</h1>
+    <p>Love isn't about how many days or months you've been together, it's how much you love each other every single day.</p>
+</div>
+
+<!-- POLAROID GALLERY -->
+<div id="gallery" class="page hidden">
+    <h1>Our Memories 📸</h1>
+
+    <div class="gallery-container">
+
+        <div class="polaroid" style="--r:-3deg" onclick="openImg(this)"><img src="image1.jpg"></div>
+        <div class="polaroid" style="--r:2deg" onclick="openImg(this)"><img src="image2.jpg"></div>
+        <div class="polaroid" style="--r:-2deg" onclick="openImg(this)"><img src="image3.jpg"></div>
+        <div class="polaroid" style="--r:4deg" onclick="openImg(this)"><img src="image4.jpg"></div>
+        <div class="polaroid" style="--r:-4deg" onclick="openImg(this)"><img src="image5.jpg"></div>
+        <div class="polaroid" style="--r:3deg" onclick="openImg(this)"><img src="image6.jpg"></div>
+        <div class="polaroid" style="--r:-1deg" onclick="openImg(this)"><img src="image7.jpg"></div>
+        <div class="polaroid" style="--r:2deg" onclick="openImg(this)"><img src="image8.jpg"></div>
+        <div class="polaroid" style="--r:-3deg" onclick="openImg(this)"><img src="image9.jpg"></div>
+        <div class="polaroid" style="--r:1deg" onclick="openImg(this)"><img src="image10.jpg"></div>
+
+    </div>
+</div>
+
+<div id="message" class="page hidden">
+    <h1>My Letter 💌</h1>
+
+    <div class="envelope-wrapper">
+
+        <div class="envelope-container" onclick="openEnvelope()">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="body"></div>
+
+                <!-- PAPER -->
+                <div class="paper" id="paper"></div>
+            </div>
+            <p class="tap-text">Tap to open 💌</p>
+        </div>
+
+        <div class="letter-content" id="letterContent">
+            <div class="letter">
+                <p><b>Dear My Love,</b></p>
+                <p>
+                    I am giving you this message to say that I love you very much and will always be by your side. 
+                    Sana alam mo na kahit madalas tayong mag-away, mahal na mahal pa rin kita at hindi magbabago iyon.
+                </p>
+                <p>
+                    I love you with all my heart, and I will choose you every time. If you remember when we talked about reincarnation 
+                    and you asked me what I would want to be, my answer is simple—I would always want to be by your side, every time.
+                </p>
+                <p>Forever yours,<br>❤️</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+                <div class="body"></div>
+            </div>
+            <p class="tap-text">Tap to open 💌</p>
+        </div>
+
+        <div class="letter-content" id="letterContent">
+            <div class="letter">
+                <p><b>Dear My Love,</b></p>
+                <p>
+                    I am giving you this message to say that I love you very much and will always be by your side. 
+                    Sana alam mo na kahit madalas tayong mag-away, mahal na mahal pa rin kita at hindi magbabago iyon.
+                </p>
+                <p>
+                    I love you with all my heart, and I will choose you every time. If you remember when we talked about reincarnation 
+                    and you asked me what I would want to be, my answer is simple—I would always want to be by your side, every time.
+                </p>
+                <p>Forever yours,<br>❤️</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+            <div class="body"></div>
+            <p class="tap-text">Tap to open 💌</p>
+        </div>
+
+        <div class="letter-content" id="letterContent">
+            <div class="letter">
+                <p><b>Dear My Love,</b></p>
+                <p>
+                    I am giving you this message to say that I love you very much and will always be by your side. 
+                    Sana alam mo na kahit madalas tayong mag-away, mahal na mahal pa rin kita at hindi magbabago iyon.
+                </p>
+                <p>
+                    I love you with all my heart, and I will choose you every time. If you remember when we talked about reincarnation 
+                    and you asked me what I would want to be, my answer is simple—I would always want to be by your side, every time.
+                </p>
+                <p>Forever yours,<br>❤️</p>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="body"></div>
+            <p class="tap-text">Tap to open 💌</p>
+        </div>
+
+        <div class="letter-content" id="letterContent">
+            <div class="letter">
+                <p><b>Dear My Love,</b></p>
+
+                <p>
+                    I am giving you this message to say that I love you very much and will always be by your side. 
+                    Sana alam mo na kahit madalas tayong mag-away, mahal na mahal pa rin kita at hindi magbabago iyon.
+                </p>
+
+                <p>
+                    I love you with all my heart, and I will choose you every time. If you remember when we talked about reincarnation 
+                    and you asked me what I would want to be, my answer is simple—I would always want to be by your side, every time.
+                </p>
+
+                <p>
+                    Forever yours,<br>❤️
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openEnvelope(){
+    const env = document.getElementById('envelope');
+    const paper = document.getElementById('paper');
+    const letter = document.getElementById('letterContent');
+
+    env.classList.add('open');
+
+    // paper rises
+    paper.classList.add('rise');
+
+    // paper drops then reveal letter
+    setTimeout(()=>{
+        paper.classList.add('drop');
+    }, 600);
+
+    setTimeout(()=>{
+        letter.classList.add('show');
+    }, 1200);
+}
+</script>
+
+<div id="reason" class="page hidden">
+    <h1>15 Reasons Why I Love You 💖</h1>
+    <div class="reason-list">
+        <p>1. Your smile</p>
+        <p>2. Your eyes</p>
+        <p>3. Your hair</p>
+        <p>4. How you care for me</p>
+        <p>5. Your kiss</p>
+        <p>6. How genuine you are</p>
+        <p>7. Your humor</p>
+        <p>8. How intelligent you are</p>
+        <p>9. Your style</p>
+        <p>10. Your kindness</p>
+        <p>11. Your taste in music</p>
+        <p>12. Your honesty</p>
+        <p>13. Your laugh</p>
+        <p>14. Your sweet side</p>
+        <p>15. Your scent and your voice</p>
+    </div>
+</div>
+
+</div>
+
+<!-- FULLSCREEN MODAL -->
+<div class="modal" id="modal" onclick="closeImg()">
+    <img id="modalImg">
+</div>
+
+<script>
+function checkPassword(){
+    if(document.getElementById('password').value==='020426'){
+        document.getElementById('login').style.display='none';
+        document.getElementById('main').style.display='block';
+    } else alert('Wrong password');
+}
+
+function showPage(p){
+    document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));
+    document.getElementById(p).classList.remove('hidden');
+}
+
+function openImg(el){
+    document.getElementById('modal').style.display='flex';
+    document.getElementById('modalImg').src = el.querySelector('img').src;
+}
+
+function closeImg(){
+    document.getElementById('modal').style.display='none';
+}
+</script>
+
+</body>
+</html>
